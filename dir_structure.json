@@ -1,0 +1,124 @@
+{
+  ".vs": {
+    "Canvas": {
+      "FileContentIndex": {
+        "__files__": [
+          "02079458-c86d-4b49-b062-8af5b128da26.vsidx",
+          "3fd97857-d8d4-4e1d-ac2d-2bb1c685bcfd.vsidx",
+          "624e7980-4d3c-43d0-add4-6c1a378660a5.vsidx",
+          "c2c6d1ab-b95f-48ba-948b-2d0ead57fd75.vsidx",
+          "dcaa6fd3-0fc8-4332-aa52-e59911c86a4e.vsidx"
+        ]
+      },
+      "v17": {
+        "__files__": [
+          ".wsuo",
+          "DocumentLayout.backup.json",
+          "DocumentLayout.json"
+        ]
+      }
+    },
+    "__files__": [
+      "ProjectSettings.json",
+      "PythonSettings.json",
+      "slnx.sqlite",
+      "VSWorkspaceState.json"
+    ]
+  },
+  "__files__": [
+    "anchor_editor.py",
+    "dir_finder.py",
+    "dir_structure.json",
+    "gen.py",
+    "requirments.txt"
+  ],
+  "input": {
+    "templates": {
+      "bodies": {
+        "__files__": [
+          "README.txt"
+        ],
+        "t1": {
+          "__files__": [
+            "anchors.json",
+            "t1.png"
+          ]
+        }
+      },
+      "hands": {
+        "spear1": {
+          "__files__": [
+            "anchors.json",
+            "spear1.png"
+          ]
+        }
+      },
+      "heads": {
+        "head1": {
+          "__files__": [
+            "anchors.json",
+            "head1.png"
+          ]
+        },
+        "__files__": [
+          "README.txt"
+        ]
+      },
+      "weapons": {
+        "__files__": [
+          "README.txt"
+        ]
+      }
+    }
+  },
+  "output": {
+    "parts": {
+      "__files__": [
+        "anchors.json",
+        "parts_config.json"
+      ],
+      "bodies": {
+        "__files__": [
+          "Red Body.png"
+        ]
+      },
+      "hands": {
+        "__files__": [
+          "iron spear.png"
+        ]
+      },
+      "heads": {
+        "__files__": [
+          "white head.png"
+        ]
+      }
+    }
+  },
+  "static": {
+    "css": {
+      "__files__": [
+        "anchor_editor.css",
+        "style.css"
+      ]
+    },
+    "js": {
+      "__files__": [
+        "anchor_editor.js",
+        "app.namespace.js",
+        "assembly.js",
+        "dom.js",
+        "files.js",
+        "individualEditor.js",
+        "init.js",
+        "sockets.js",
+        "status.js"
+      ]
+    }
+  },
+  "templates": {
+    "__files__": [
+      "anchor_editor.html",
+      "index.html"
+    ]
+  }
+}

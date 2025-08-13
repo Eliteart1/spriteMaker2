@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Template Anchor Setter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/anchor_editor.css') }}" />
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <h1>Template Anchor Setter</h1>
+      <div id="status" class="status">Ready</div>
+    </header>
+
+    <main class="layout">
+      <!-- Left: raw, incomplete list -->
+      <aside class="panel">
+        <h3>Raw Templates (incomplete)</h3>
+
+        <div class="control">
+          <label>Part Type
+            <select id="part-type">
+              <option value="BODY">Body</option>
+              <option value="HEAD">Head</option>
+              <option value="HAND">Hand</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="file-list"><ul id="template-list"></ul></div>
+        <div class="hint">Only files missing required anchors are shown</div>
+      </aside>
+
+      <!-- Center: canvas -->
+      <section class="workspace">
+        <div class="toolbar">
+          <!-- Dynamic anchor controls: for BODY show HEAD/HAND radios, for HEAD/HAND hide -->
+          <fieldset id="anchor-mode" class="anchor-mode" style="display:none">
+            <legend>Anchor</legend>
+            <label class="radio"><input type="radio" name="anchor" value="HEAD" checked> Head</label>
+            <label class="radio"><input type="radio" name="anchor" value="HAND"> Hand</label>
+          </fieldset>
+
+          <label>Grid <input type="checkbox" id="show-grid" checked /></label>
+
+          <div id="legend" class="legend">
+            <!-- chips injected by JS (HEAD/HAND or ATTACH) -->
+          </div>
+
+          <button id="save-anchor" class="btn primary">Save</button>
+          <button id="delete-anchor" class="btn danger">Delete</button>
+          <button id="export-template" class="btn">Export</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="img-canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- Right: controls -->
+      <aside class="panel">
+        <h3>Position</h3>
+        <div class="control">
+          <label>X (px) <input type="number" id="pos-x" value="0" /></label>
+        </div>
+        <div class="control">
+          <label>Y (px) <input type="number" id="pos-y" value="0" /></label>
+        </div>
+        <div class="control">
+          <label>X Slider <input type="range" id="slider-x" min="0" max="256" value="0" /></label>
+        </div>
+        <div class="control">
+          <label>Y Slider <input type="range" id="slider-y" min="0" max="256" value="0" /></label>
+        </div>
+
+        <h3>Saved Anchors</h3>
+        <pre id="saved-json" class="saved-json">{}</pre>
+      </aside>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/anchor_editor.js') }}"></script>
+</body>
+</html>

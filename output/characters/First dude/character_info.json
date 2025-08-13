@@ -1,0 +1,16 @@
+{
+  "character_name": "First dude",
+  "parts_used": {
+    "body": "red.png",
+    "head": "head1.png",
+    "hand": "spear1.png"
+  },
+  "files": [
+    "character.png",
+    "body_red.png",
+    "head_head1.png",
+    "hand_spear1.png"
+  ],
+  "created": "2025-08-12 20:17:36",
+  "assembly_order": "body -> head -> hand"
+}

@@ -1,0 +1,23 @@
+{
+  "heads": {
+    "head1.png": {
+      "source_folder": "head1",
+      "color": "#ffffff",
+      "created": "2025-08-12 20:01:01"
+    }
+  },
+  "hands": {
+    "spear1.png": {
+      "source_folder": "spear1",
+      "color": "#c0c0c0",
+      "created": "2025-08-12 20:01:10"
+    }
+  },
+  "bodies": {
+    "red.png": {
+      "source_folder": "t1",
+      "color": "#ff0000",
+      "created": "2025-08-12 20:00:47"
+    }
+  }
+}

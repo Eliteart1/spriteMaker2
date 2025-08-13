@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprite Character Builder</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Sprite Character Builder</h1>
+            <p class="subtitle">Apply colors and assemble modular character sprites</p>
+            <div id="status-message" class="status-message">Ready</div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-button active" data-tab="individual">🎨 Color Editor</button>
+            <button class="tab-button" data-tab="assembly">🤖 Character Assembly</button>
+        </div>
+
+        <!-- Individual Editor Tab -->
+        <div id="individual-tab" class="tab-content active">
+            <div class="editor-layout">
+                <!-- Left Panel -->
+                <div class="control-panel">
+                    <!-- Part Type -->
+                    <section class="panel-section">
+                        <h3>Part Type</h3>
+                        <div class="part-type-buttons">
+                            <button class="part-type-btn active" data-part="body">Body</button>
+                            <button class="part-type-btn" data-part="head">Head</button>
+                            <button class="part-type-btn" data-part="hand">Hand/Weapon</button>
+                        </div>
+                    </section>
+
+                    <!-- Source Sprite -->
+                    <section class="panel-section">
+                        <h3>Source Sprite</h3>
+                        <select id="individual-file-select" class="file-select">
+                            <option value="">-- Choose Sprite Folder --</option>
+                        </select>
+                        <p class="instruction-text">
+                            Select a sprite that has anchors set via anchor_editor.py
+                        </p>
+                    </section>
+
+                    <!-- Color Selection -->
+                    <section class="panel-section">
+                        <h3>Color Selection</h3>
+                        <div class="color-controls">
+                            <div class="color-input-group">
+                                <input type="color" id="individual-color" value="#FF0000">
+                                <input type="text" id="individual-hex" value="#FF0000" placeholder="#RRGGBB">
+                            </div>
+                            <button id="apply-individual-color" class="btn btn-primary">Apply Color</button>
+                        </div>
+
+                        <div class="preset-colors">
+                            <h4>Preset Colors</h4>
+                            <div id="individual-colors-grid" class="colors-grid">
+                                {% for color in preset_colors %}
+                                <div class="color-item"
+                                     data-color="{{ color.hex }}"
+                                     data-name="{{ color.name }}"
+                                     style="background-color: {{ color.hex }};"
+                                     title="{{ color.name }}">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Save Part -->
+                    <section class="panel-section">
+                        <h3>Save Colored Part</h3>
+                        <input type="text" id="part-save-name" placeholder="Enter part name..." class="name-input">
+                        <div class="button-group">
+                            <button id="save-part-btn" class="btn btn-success">💾 Save Part</button>
+                            <button id="export-part-png" class="btn">📥 Export PNG</button>
+                        </div>
+                        <div id="save-status" class="status-indicator"></div>
+                    </section>
+                </div>
+
+                <!-- Right Panel -->
+                <div class="preview-panel">
+                    <h3>Preview</h3>
+                    <div class="canvas-container">
+                        <canvas id="individual-canvas" style="display: none;"></canvas>
+                        <div id="individual-placeholder" class="placeholder">
+                            <p>Select a sprite to begin</p>
+                        </div>
+                    </div>
+                    <div class="info-bar">
+                        <span id="individual-part-info">Part: None</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Assembly Tab -->
+        <div id="assembly-tab" class="tab-content">
+            <div class="editor-layout">
+                <!-- Left Panel -->
+                <div class="control-panel">
+                    <section class="panel-section">
+                        <h3>Select Parts</h3>
+                        <button id="refresh-parts-btn" class="btn btn-small">🔄 Refresh Library</button>
+
+                        <div class="part-selector">
+                            <label>
+                                <input type="checkbox" id="assembly-show-body" checked> Body:
+                            </label>
+                            <select id="assembly-body-select" class="file-select">
+                                <option value="">-- No Body --</option>
+                            </select>
+                        </div>
+
+                        <div class="part-selector">
+                            <label>
+                                <input type="checkbox" id="assembly-show-head" checked> Head:
+                            </label>
+                            <select id="assembly-head-select" class="file-select">
+                                <option value="">-- No Head --</option>
+                            </select>
+                        </div>
+
+                        <div class="part-selector">
+                            <label>
+                                <input type="checkbox" id="assembly-show-hand" checked> Hand/Weapon:
+                            </label>
+                            <select id="assembly-hand-select" class="file-select">
+                                <option value="">-- No Hand/Weapon --</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <section class="panel-section">
+                        <h3>Export Character</h3>
+                        <input type="text" id="character-export-name" placeholder="Character name..." class="name-input">
+                        <button id="export-character-final" class="btn btn-primary">
+                            💾 Export Final Character
+                        </button>
+                        <p class="instruction-text">
+                            The character will be assembled using the anchor points defined in anchor_editor.py
+                        </p>
+                    </section>
+                </div>
+
+                <!-- Right Panel -->
+                <div class="preview-panel">
+                    <h3>Character Preview</h3>
+                    <div class="canvas-container">
+                        <canvas id="assembly-canvas" style="display: none;"></canvas>
+                        <div id="assembly-placeholder" class="placeholder">
+                            <p>Select parts to assemble character</p>
+                        </div>
+                    </div>
+                    <div class="info-bar">
+                        <span id="assembly-character-info">No character assembled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+
+                    // Update active states
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    button.classList.add('active');
+                    document.getElementById(`${targetTab}-tab`).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+    <!-- Scripts (order matters) -->
+    <script src="{{ url_for('static', filename='js/app.namespace.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/status.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dom.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/individualEditor.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/assembly.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/files.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sockets.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/init.js') }}"></script>
+</body>
+</html>
